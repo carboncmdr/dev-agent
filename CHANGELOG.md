@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### 变更（会话角色维度重命名并拆分 Workers，2026-12-18）
+
+- **为什么改**：用户 2026-12-18 重定义全团队会话角色——`subLeader` 更名 `projLeader`；`Worker` 按所属项目拆成 `agentWorker` / `projWorker`；子项目会话不再用负责人名字命名（不用 `Atlas-<子项目>`，改用 `<项目名>-projLeader` / `<项目名>-projWorker`）。本项目 2026-11-25 的三级角色口径已过期。
+- **改了什么**：`AGENTS.md`「子项目的工作怎么开展」节改为四级角色（agentLeader / projLeader / agentWorker / projWorker），同步改掉派单对象、命名约定、生命周期、测试防护网与规则索引里的旧名；补一条硬约束「别的 agent 的项目一律不可改（含它的 Agent 项目本身），要它变就 call 该项目的负责人」。名下六个子项目的 `AGENTS.md`（herdr-core 另含 `.pi/APPEND_SYSTEM.md`）同一轮改齐。
+- **回归检查**：只动角色命名与相关指向，worktree 命名规则、git 纪律、敏感信息规则、测试防护网流程本身一字未改；历史 CHANGELOG 条目保持原样（旧名留在历史记录里正常）；纯文档改动，版本号不动、不触发 bump / 发版。
+
 ### 变更（移除 VSCode 相关子项目：ghostty-launcher / codef / mp4-player，2026-12-10）
 
 - **为什么改**：用户 2026-12-09 决定把 4 个与 VSCode 相关的项目从团队注册表移除——VSCode 已退役，团队不再维护 VSCode 相关工具；本项目名下的 ghostty-launcher（VSCode 状态栏扩展）、codef（全屏打开 VSCode 的 CLI）、mp4-player（VSCode 视频播放扩展）随之下线、不再维护，本机仓库已按用户指示删除，GitHub 仓库保留存档。全局 `~/.pi/agent/docs/agents-registry.md` 的子项目映射已同步改好。
