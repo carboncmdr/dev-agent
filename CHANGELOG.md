@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### 变更（Worker 会话命名加编号，2026-12-27）
+
+- **为什么改**：用户 2026-12-27 立规——多个 Worker 并行时名字本身要能区分。实测痛点：`agent_wake` / `agent_call` 的自动唤醒只认名字，同名 Worker 会被认错，消息与唤醒可能打到别的会话上。
+- **改了什么**：`AGENTS.md`「命名」条改为 `projWorker` 带编号（`<项目名>-projWorker-<编号>`，同项目内从 1 递增），并写明跨会话联络一律用 session-id、派单前用 `intercom list-cwd` 取 id；全局侧同步（`~/.pi/agent/AGENTS.md`、`docs/operations/collab.md`、`docs/agents-registry.md`、`docs/new-agent-scaffold.md`、`extensions/agent-call.ts` 放行 `<项目名>-projWorker-<数字>`、`extensions/project-write-scope-guard.ts` 提示文案）。
+- **回归检查**：只改命名约定与工具放行规则，角色权限、权限蕴含关系、write 范围一律未变；未跑过的旧同名会话仍可用 session-id 联络。
+
 ### 文档（改动子项目前先查上游，2026-12-27）
 
 - **为什么改**：用户 2026-12-27 立规：提 cmux 改动需求时，先查上游 `manaflow-ai/cmux` 的 Issues / PR / 分支 / 提交，有现成或类似方案就参考。本次「工具栏可放到左侧」上线后才发现上游已有 `#2919` / `#17304` / `#27270` 三个相关 Open issue。
