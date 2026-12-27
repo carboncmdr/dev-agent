@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### 变更（工具命令改名：agentCall / agentWake，2026-12-27）
+
+- **为什么改**：用户 2026-12-27 立规——命名不用下划线，用中划线或小驼峰；原 `agent_call` / `agent_wake` 改为小驼峰 `agentCall` / `agentWake`（工具名取自 provider function-name 安全字符集，camelCase 比中划线更稳）。
+- **改了什么**：`AGENTS.md` 两处引用同步；全局侧已改（`~/.pi/agent/extensions/agent-call.ts` 注册名、`agent-wait-banner.ts` 匹配、`redundant-ask-guard.ts` / `session-report-guard.ts` / `project-write-scope-guard.ts` 文案与正则、`docs/**` 与 `AGENTS.md` 全部引用、`patch/*` 注释）。
+- **边界**：文件名 `extensions/agent-call.ts` 保留（中划线，不是命令名）；已启动的旧会话仍持有旧工具名，重启后生效。
+
 ### 变更（Worker 会话命名加编号，2026-12-27）
 
 - **为什么改**：用户 2026-12-27 立规——多个 Worker 并行时名字本身要能区分。实测痛点：`agent_wake` / `agent_call` 的自动唤醒只认名字，同名 Worker 会被认错，消息与唤醒可能打到别的会话上。
