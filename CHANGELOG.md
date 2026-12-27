@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### 文档（改动子项目前先查上游，2026-12-27）
+
+- **为什么改**：用户 2026-12-27 立规：提 cmux 改动需求时，先查上游 `manaflow-ai/cmux` 的 Issues / PR / 分支 / 提交，有现成或类似方案就参考。本次「工具栏可放到左侧」上线后才发现上游已有 `#2919` / `#17304` / `#27270` 三个相关 Open issue。
+- **改了什么**：`AGENTS.md` 新增「改动子项目前先查上游」节（触发时机、有 / 无方案的处理、`gh -R manaflow-ai/cmux`）；详细命令在 cmux 仓库 `.pi/APPEND_SYSTEM.md` 与 `DEVELOPMENT.md`。
+- **回归检查**：纯文档改动，版本号不动。
+
 ### 变更（会话角色维度重命名并拆分 Workers，2026-12-18）
 
 - **为什么改**：用户 2026-12-18 重定义全团队会话角色——`subLeader` 更名 `projLeader`；`Worker` 按所属项目拆成 `agentWorker` / `projWorker`；子项目会话不再用负责人名字命名（不用 `Atlas-<子项目>`，改用 `<项目名>-projLeader` / `<项目名>-projWorker`）。本项目 2026-11-25 的三级角色口径已过期。
