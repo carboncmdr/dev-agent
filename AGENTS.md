@@ -32,6 +32,9 @@
 - **动手前先查上游**（`gh search prs/issues/code -R earendil-works/pi`、读 `upstream/main`）：上游已有实现就直接借鉴或移植，并在提交与 CHANGELOG 注明出处；没有才自己设计，并把「已查上游、无现成方案」写进 PR。
 - **自己新增的通用 feat/fix 反向给上游提 PR**：完成后评估是否属于上游也会受益的通用改进（TUI 光标与编辑器行为、扩展加载健壮性、模型运行时并发、共用包修复、provider auth 抽象等），是就往 `earendil-works/pi` 提（先 fork 到 `carboncmdr/pi`，一 PR 一件事）；纯 fork 身份类改动（发布链、仓库元数据、更新检查指向本仓）不提。
 
+- **fork 专属改动与通用改动解耦**（2026-12-28 用户立）：fork 专属的改动（发布链、仓库元数据、更新检查指向本仓、版本号方案、打包脚本、本 fork 文档）不要和通用 feat/fix 改在同一个文件、同一次提交里——尽量拆到独立文件、独立分支与独立提交，让通用改动能直接作为上游 PR 的干净补丁；通用 feat/fix 按功能拆分，尽可能多地解耦各自的文件。
+- **核心 feat/fix 一律反向提上游 PR**（暂缓项以用户指定为准）：评估并提交到 `earendil-works/pi`，一功能一 PR。
+
 本规则只属于本 Agent 项目与 pi-harness（同步写入 pi-harness 的 `.pi/APPEND_SYSTEM.md`），**不进全局规则**（2026-12-28 用户指正）。
 
 ## 你的工具
