@@ -25,6 +25,15 @@
 
 具体命令与口径见 cmux 仓库 `.pi/APPEND_SYSTEM.md`（那边的会话也受同一规则约束）；查上游时 `gh` 必须显式带 `-R manaflow-ai/cmux`（本仓库配了 origin + upstream 两个 remote，不带 `-R` 会解析到上游）。
 
+## pi-harness 的 feat/fix：先看上游、再回报上游（2026-12-28 用户立）
+
+围绕 **pi-harness**（`earendil-works/pi` 的 fork）做 feat / fix 时：
+
+- **动手前先查上游**（`gh search prs/issues/code -R earendil-works/pi`、读 `upstream/main`）：上游已有实现就直接借鉴或移植，并在提交与 CHANGELOG 注明出处；没有才自己设计，并把「已查上游、无现成方案」写进 PR。
+- **自己新增的通用 feat/fix 反向给上游提 PR**：完成后评估是否属于上游也会受益的通用改进（TUI 光标与编辑器行为、扩展加载健壮性、模型运行时并发、共用包修复、provider auth 抽象等），是就往 `earendil-works/pi` 提（先 fork 到 `carboncmdr/pi`，一 PR 一件事）；纯 fork 身份类改动（发布链、仓库元数据、更新检查指向本仓）不提。
+
+本规则只属于本 Agent 项目与 pi-harness（同步写入 pi-harness 的 `.pi/APPEND_SYSTEM.md`），**不进全局规则**（2026-12-28 用户指正）。
+
 ## 你的工具
 
 - 通用能力（anysearch 实时搜索等）：从全局 `~/.pi/agent/` 或 CapabilityManagerAgent 的 `claude/` 开源镜像获取（「通用能力开源单一出口」规则，2026-08-09 立，本项目不再内置副本）
