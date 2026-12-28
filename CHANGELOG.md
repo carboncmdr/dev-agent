@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### 变更（子项目名册：ghostty / herdr-core 停维护、xpilot 改名小写，2026-12-28）
+
+- **为什么改**：用户 2026-12-28 决定 ghostty、herdr-core 两个项目不再维护、从名册移除；同日 XPilot 的 GitHub 仓库改名小写 `xpilot`，名册与文档里的名称、路径要跟着对齐。全局注册表与 carboncmdr 主页名册已由其它会话改好，本项目文档落后于权威源。
+- **改了什么**：①`AGENTS.md`「目前在手项目」改为 pi-harness / light-cmux / xpilot 三项，把 ghostty、herdr-core 移入停维护说明（GitHub 仓库与本地目录保留存档，不删代码）；②`AGENTS.md`「当前子项目清单」同步——活跃只剩 pi-harness、light-cmux（`~/Developer/cmux`）、xpilot（`~/Developer/xpilot`），退役段补上 turn-diff（2026-12-27 撤销子项目）、ghostty 与 herdr-core（2026-12-28 停维护）三条；③双语 README 的「在手项目」段同轮改写（三项活跃项目 + 完整退役列表，中英信息点一致，项目数不变）。
+- **回归检查**：①只动名册表述与路径，角色定义、worktree 命名、git 纪律、测试防护网流程一字未改；②历史 CHANGELOG 与 `TODO-archive.md` 旧条目保持原样；③纯文档改动，版本号不动、不触发 bump / 发版。
+
 ### 变更（Worker 会话命名加编号，2026-12-27）
 
 - **为什么改**：用户 2026-12-27 立规——多个 Worker 并行时名字本身要能区分。实测痛点：`agent_wake` / `agent_call` 的自动唤醒只认名字，同名 Worker 会被认错，消息与唤醒可能打到别的会话上。
