@@ -22,3 +22,5 @@
 **T7**（记录：2026-12-29 16:40）升级 **libghostty 1.0 稳定版**：当前 pin `manaflow-ai/ghostty@cb1ef70`（2026-10-12，早于 11-06 的 1.0）；步骤：确认 fork 是否含 1.0 或对齐 `ghostty-org/ghostty` 1.0 tag 并回贴定制补丁 → 更新子模块 + 重出 GhosttyKit → 全量测试 + 手动重点验证 → 合并发版。优先级在 CI 瘦身/发版恢复之后。
 
 **T8**（记录：2026-12-30 18:40）cmdr 可选 Plugin：**终端在 tmux 里跑 + 重启后自动 re-attach**（新建终端时选择/默认绑一个 tmux session，前端渲染它；配合 process-tree 新规则「前端渲染的 tmux 会话可自封 root」，cmux 重启后 pi 进程仍活、root 不丢）。按「一切皆插件」做成可选插件，不塞进核心。
+
+**T9**（记录：2026-12-30 21:30）Plugin 宿主层设计（**借鉴 Cordis / deepseek-harness 的五条思想，不照搬其 TS 运行时**）：① 插件 = Service 对象，带 `apply(ctx)`；② 一切能力都是 Service（terminal / workspace / panelRegistry / events / theme / settings），通过 ctx 取用；③ `inject` 声明依赖 → 宿主按依赖图决定加载/卸载顺序；④ 生命周期与 dispose——禁用/卸载/热重载撤销自己注册的面板、命令、事件、订阅（panel registry 需补「注销 + 级联」）；⑤ 作用域 ctx；⑥ 额外加分项：**权限清单**（fs.read/write、spawn、net，用户可见可禁）。写进 `docs/plugins.md` 作为设计稿，并注明灵感来源（Cordis / deepseek-harness）与自实现理由。
