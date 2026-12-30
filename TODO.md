@@ -20,3 +20,5 @@
 **T6**（记录：2026-12-29 16:40）文档编辑器 **Plugin 化**：阶段 1 core 通过 panel registry / Plugin 接口注册（现 PR #188 已有 panel descriptor 基础）；阶段 2 搬成独立包 → 外置 Plugin；阶段 3 其它可外置功能（Vault、SSH 等）同法外移瘦身。
 
 **T7**（记录：2026-12-29 16:40）升级 **libghostty 1.0 稳定版**：当前 pin `manaflow-ai/ghostty@cb1ef70`（2026-10-12，早于 11-06 的 1.0）；步骤：确认 fork 是否含 1.0 或对齐 `ghostty-org/ghostty` 1.0 tag 并回贴定制补丁 → 更新子模块 + 重出 GhosttyKit → 全量测试 + 手动重点验证 → 合并发版。优先级在 CI 瘦身/发版恢复之后。
+
+**T8**（记录：2026-12-30 18:40）cmdr 可选 Plugin：**终端在 tmux 里跑 + 重启后自动 re-attach**（新建终端时选择/默认绑一个 tmux session，前端渲染它；配合 process-tree 新规则「前端渲染的 tmux 会话可自封 root」，cmux 重启后 pi 进程仍活、root 不丢）。按「一切皆插件」做成可选插件，不塞进核心。
