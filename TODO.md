@@ -14,3 +14,9 @@
 **T3**（记录：2026-12-29 15:20）命名与 README 收尾批次（口径已定稿）：仓库/目录 `cmux`、品牌名 **Cmux**（About / Dock / README 标题）、别名 **LightCMUX**、术语统一 **Plugin**、口号 **Everything is Plugin / 一切皆插件**、定位「上游 fork；主要自用 + 公开分享；不做商业化」、沿用上游暗色 logo；另需把 `LightCMUX-…zip` / `LightCMUX.app` 改回 `cmux-…zip` / `Cmux.app`，`docs/extensions.md` → `docs/plugins.md`。
 
 **T4**（记录：2026-12-29 15:20）r44 / r45 发不出去：两个 tag 的 `unit-tests` 都是「排队即 cancelled（0 step）」，`build-macos` 却成功；需查谁在取消 `unit-tests` run（concurrency / workflow_run / 人工 cancel），修好后重跑或重打 tag 让 `attach-release-asset` 挂上资产。
+
+**T5**（记录：2026-12-29 16:40）改名 **cmdr / Cmdr**：仓库 `carboncmdr/cmux` → `carboncmdr/cmdr`；`Info.plist` `CFBundleDisplayName`/`CFBundleName`、`about.appName`（+ 19 语言）、菜单 `About Cmdr`；产物 `cmdr-…-macos-arm64.zip`、app 包 `Cmdr.app`；双语 README 重写核心思想（与 AI Agent 无关的终端产品、核心 libghostty、Plugin 提供可视化/文本编辑工具给人类用、不会在用户不知情下改变 agent-workflow/project）。（已派 projLeader，仓库改名待做）
+
+**T6**（记录：2026-12-29 16:40）文档编辑器 **Plugin 化**：阶段 1 core 通过 panel registry / Plugin 接口注册（现 PR #188 已有 panel descriptor 基础）；阶段 2 搬成独立包 → 外置 Plugin；阶段 3 其它可外置功能（Vault、SSH 等）同法外移瘦身。
+
+**T7**（记录：2026-12-29 16:40）升级 **libghostty 1.0 稳定版**：当前 pin `manaflow-ai/ghostty@cb1ef70`（2026-10-12，早于 11-06 的 1.0）；步骤：确认 fork 是否含 1.0 或对齐 `ghostty-org/ghostty` 1.0 tag 并回贴定制补丁 → 更新子模块 + 重出 GhosttyKit → 全量测试 + 手动重点验证 → 合并发版。优先级在 CI 瘦身/发版恢复之后。
